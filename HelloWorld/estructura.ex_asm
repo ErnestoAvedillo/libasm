@@ -1,0 +1,17 @@
+include file.asm
+
+.model small
+
+.stack 
+
+.data
+
+.code
+  main PROC
+    :instrucciones
+
+
+
+    .exit
+  main ENDP
+end main

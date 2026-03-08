@@ -7,12 +7,10 @@ ASM_FILES = $(wildcard *.asm)
 OBJ_FILES = $(ASM_FILES:.asm=.o)
 EXECUTABLES = $(ASM_FILES:.asm=)
 
-all: hello
-
-
+all: $(EXECUTABLES)
 
 hello: hello.o
-	$(LD) -o hello hello.o
+	$(LD) -o hello.out hello.o
 	chmod +x hello
 	./hello
 hello.o: hello.asm Makefile
@@ -24,10 +22,7 @@ hello.o: hello.asm Makefile
 
 # Regla genérica para crear ejecutables desde archivos objeto
 %: %.o
-	$(LD) $< -o $@
-
-# Compilar todos los archivos asm encontrados
-all-asm: $(EXECUTABLES)
+	$(LD) $< -o $@.out
 
 # Mostrar archivos encontrados
 show-files:
@@ -37,3 +32,5 @@ show-files:
 
 clean:
 	rm -f $(EXECUTABLES) $(OBJ_FILES)
+
+.PHONY: all show-files clean
