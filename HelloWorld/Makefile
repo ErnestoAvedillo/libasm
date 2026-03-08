@@ -12,7 +12,7 @@ all: $(EXECUTABLES)
 hello: hello.o
 	$(LD) -o hello.out hello.o
 	chmod +x hello
-	./hello
+	./hello.out
 hello.o: hello.asm Makefile
 	$(CC) $(CFLAGS) hello.asm
 
