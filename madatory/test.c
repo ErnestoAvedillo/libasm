@@ -1,8 +1,14 @@
 #include <stdio.h>
 #include <string.h>
+#include <unistd.h>
+#include <fcntl.h>
+#include <stdlib.h>
 extern int ft_strlen(const char *str);
 extern char *ft_strcpy(char *dest, const char *src);
 extern int ft_strcmp(const char *s1, const char *s2);
+extern int ft_write(int fd, const void *buf, size_t count);
+extern ssize_t ft_read(int fd, void *buf, size_t count);
+extern char *ft_strdup(const char *s);
 
 void test_ft_strlen(char *str)
 {
@@ -33,13 +39,39 @@ void test_ft_strcmp(char *s1, char *s2)
     printf("-----------------------\n");
 }
 
+void test_ft_write(char *str)
+{
+    int result1 = ft_write(1, str, ft_strlen(str));
+    int result2 = write(1, str, ft_strlen(str));
+    printf("My funct Writing '%s': %d\n", str, result1);
+    printf("Original Writing '%s': %d\n", str, result2);
+    printf("-----------------------\n");
+}
+
+void test_ft_read(int fd)
+{
+    char buffer1[100];
+    char buffer2[100];
+    ssize_t result1 = ft_read(fd, buffer1, sizeof(buffer1) - 1);
+    ft_write(1, "\n", 1); // Print a newline for better readability
+    ssize_t result2 = read(fd, buffer2, sizeof(buffer2) - 1);
+    ft_write(1, "\n", 1); // Print a newline for better readability
+    if (result1 >= 0)
+        buffer1[result1] = '\0';
+    if (result2 >= 0)
+        buffer2[result2] = '\0';
+    printf("My funct Read input: '%s' (bytes read: %zd)\n", buffer1, result1);
+    printf("Original Read input: '%s' (bytes read: %zd)\n", buffer2, result2);
+    printf("-----------------------\n");
+}
+
 int main()
 {
     printf("Testing ft_strlen...\n");
     char *str = "Hello, world!";
     test_ft_strlen(str);
     test_ft_strlen("");
-    char *long_str = "This is a longer string to test the ft_strlen function.";
+    char *long_str = "This is a longer string to test the ft_strlen function.\n";
     test_ft_strlen(long_str);
 
     printf("Testing ft_strcpy...\n");
@@ -56,5 +88,24 @@ int main()
     test_ft_strcmp(s1, s3);
     test_ft_strcmp(s3, s4);
     test_ft_strcmp(s4, s3);
+
+    printf("Testing ft_write...\n");
+    test_ft_write(str);
+    test_ft_write("");
+    test_ft_write(long_str);
+
+    printf("Testing ft_read... (Please enter some input and press Enter)\n");
+    int fd = open("./texto.txt", O_RDONLY);
+    test_ft_read(fd);
+    close(fd);
+
+    printf("Testing ft_strdup...\n");
+    char *dup1 = ft_strdup(long_str);
+    char *dup2 = strdup(long_str);
+    printf("My funct Duplicated string is: %s\n", dup1);
+    printf("Original Duplicated string is: %s\n", dup2);
+    printf("-----------------------\n");
+    free(dup1);
+    free(dup2);
     return 0;
 }

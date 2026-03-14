@@ -10,7 +10,7 @@ ft_strcmp:
     cmp al, cl                  ; Compare the bytes
     jne .done                   ; If different, exit loop
     test al, al                 ; Check if we reached null terminator
-    je .done                    ; If null, strings are equal
+    je .done                   ; If not null, strings are different --> out
     inc rdi                     ; Move to next character in first string
     inc rsi                     ; Move to next character in second string
     jmp .loop
