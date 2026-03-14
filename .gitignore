@@ -1,2 +1,13 @@
 *.o
 *.out
+*.lst
+*.gdbinit
+*.json
+*.log
+*.dSYM
+*.dwo
+*.dwp
+*.dwarf
+*.dSYM.zip
+*.dwo.zip
+*.dwp.zip 

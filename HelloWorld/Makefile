@@ -1,3 +1,5 @@
+MAKE = make
+
 CC = nasm
 CFLAGS = -f elf64
 LD = ld
@@ -31,6 +33,7 @@ show-files:
 	@echo "Ejecutables que se generarían: $(EXECUTABLES)"
 
 clean:
+	$(MAKE) -C ./asm_libf clean
 	rm -f $(EXECUTABLES) $(OBJ_FILES)
 
 .PHONY: all show-files clean
