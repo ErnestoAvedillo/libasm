@@ -8,7 +8,7 @@ LD = ld
 ASM_FILES = $(wildcard *.asm)		
 ASM_OBJ_FILES = $(ASM_FILES:.asm=.o)
 ASM_LST_FILES = $(ASM_FILES:.asm=.lst)
-ASM_EXECUTABLES = $(ASM_FILES:.asm=_test.asm)
+ASM_EXECUTABLES = $(ASM_FILES:.asm=_test.out)
 
 compile: $(ASM_OBJ_FILES)
 
@@ -27,8 +27,19 @@ compile: $(ASM_OBJ_FILES)
 	@echo "Enlazando $< con $(ASM_OBJ_FILES) para crear $@"
 	$(LD) $< $(ASM_OBJ_FILES) -o $@.out
 
+print:
+	@echo Ficheros ejecutables generados:
+	@echo ejecutables $(ASM_EXECUTABLES)
+	@echo Listados generados:
+	@echo listados $(ASM_LST_FILES)
+	@echo Archivos objeto generados:
+	@echo objetos $(ASM_OBJ_FILES)
+
 clean:
 	echo "Limpiando archivos objeto y ejecutables de ASM..."
+	echo "Archivos ejecutables a eliminar: $(ASM_EXECUTABLES)"
+	echo "Archivos objeto a eliminar: $(ASM_OBJ_FILES)"
+	echo "Archivos listados a eliminar: $(ASM_LST_FILES)"
 	rm -f $(ASM_EXECUTABLES) $(ASM_OBJ_FILES) $(ASM_LST_FILES)
 
 .PHONY: compile clean

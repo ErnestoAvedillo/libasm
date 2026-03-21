@@ -9,6 +9,7 @@ extern int ft_strcmp(const char *s1, const char *s2);
 extern int ft_write(int fd, const void *buf, size_t count);
 extern ssize_t ft_read(int fd, void *buf, size_t count);
 extern char *ft_strdup(const char *s);
+extern char *ft_strpbrk(const char *s, const char *accept);
 
 void test_ft_strlen(char *str)
 {
@@ -100,12 +101,22 @@ int main()
     close(fd);
 
     printf("Testing ft_strdup...\n");
-    char *dup1 = ft_strdup(long_str);
     char *dup2 = strdup(long_str);
-    printf("My funct Duplicated string is: %s\n", dup1);
     printf("Original Duplicated string is: %s\n", dup2);
+    char *dup1 = ft_strdup(long_str);
+    printf("My funct Duplicated string is: %s\n", dup1);
     printf("-----------------------\n");
     free(dup1);
     free(dup2);
+
+    printf("Testing ft_strpbrk...\n");
+    char *target = "Hello, world!";
+    char *control = "aeiou";
+    char *result1 = ft_strpbrk(target, control);
+    char *result2 = strpbrk(target, control);
+    printf("My funct: First occurrence in '%s' of any char in '%s': %s\n", target, control, result1);
+    printf("Original: First occurrence in '%s' of any char in '%s': %s\n", target, control, result2);
+    printf("-----------------------\n");
+
     return 0;
 }
